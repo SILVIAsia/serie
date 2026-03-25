@@ -1,0 +1,26 @@
+
+### DELETE SERIE
+DELETE http://localhost:8081/series/public/api/serie/2
+###
+
+### CREATE SERIE
+POST http://localhost:8081/series/public/api/serie
+Content-Type: application/json
+
+{
+    "name" : "La serie de Michel",
+    "genres": "Western",
+    "status": "Returning",
+    "vote": "8",
+    "popularity" : "500",
+    "firstAirDate": "2026-03-01",
+    "lastAirDate": "2026-03-01",
+    "backdrop": "backdrop.png",
+    "poster": "poster.png",
+    "tmdbId": 123456,
+    "nbLike" : 0
+}
+
+###
+
+
