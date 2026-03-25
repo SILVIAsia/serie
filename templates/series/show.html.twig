@@ -1,2 +1,93 @@
 {% extends 'base.html.twig' %}
 
+{% block body %}
+    <h2> Détails of a TV-Show</h2>
+    <a class="link-button" href="{{ path('seriesupdate', {'id': serie.id}) }}">Up date</a>
+
+
+<div class="serie-details">
+    <img src="{{ asset('images/posters/series/' ~serie.poster) }}" alt="{{ serie.name }}">
+</div>
+
+
+    <div class="serie-details-infos">
+        <a class="link-button" href="{{ path('seriesupdate', {'id': serie.id}) }}">Update</a>
+        <a onclick="return confirm('Suppression de {{ serie.name }} ?')" class="link-button"
+           href="{{ path('seriesdelete', {'id': serie.id}) }}">Delete</a>
+        <a class="link-button" href="{{ path('season_add_by_serie', {'id': serie.id}) }}">Add a season</a>
+
+
+
+        <h2> {{ serie.name }}</h2>
+        <div>User ratings : {{ serie.vote }}</div>
+        <div>Categorized in {{ serie.genres }}</div>
+        <div>Status : {{ serie.status }}</div>
+        <div>{{serie.firstAirDate| date('Y/m/d') }} to {{ serie.lastAirDate| date('Y/m/d') }}</div>
+        <div>{{serie.overview | nl2br}}</div>
+        <div>likes : <span id="tutu">{{ serie.nbLike }}</span>
+            <button class="btn-like" value="1">+</button>
+            <button class="btn-like" value="-1">-</button></div>
+    </div>
+
+<div class="seasons">
+
+        {%for season in serie.seasons%}
+            <article>
+        <div>
+        <h3> Seasons</h3>
+        </div>
+        <img src="{{ asset('images/posters/seasons/' ~ season.poster) }}"
+        alt= "{{ serie.name }} | #{{ season.number }}">
+
+      <div>
+          <a class="link-button" href="{{ path('season_delete', {'id':season.id}) }} "> Delete </a>
+        <h4>#{{ season.number }}</h4>
+        <div>{{ season.firstAirDate | date ("d/m/Y") }}</div>
+        <div>{{ season.overview | nl2br}}</div>
+      </div>
+
+    </article>
+
+    {% endfor %}
+
+</div>
+{% endblock %}
+
+
+{% block extraJs %}
+
+<script>
+    let buttons = Array.from(document.querySelectorAll(".btn-like"));
+
+    buttons.forEach(function (button) {
+        button.addEventListener('click', function () {
+            // aqui abajo el liketoto es el nombre de mis likes
+            let data = {liketoto: this.value};
+            fetch('{{ path('api_serie_update', {'id' : serie.id }) }}',
+                        // aqui arriba el nombre api_serie_ viene de mi SerieControlleApi
+    {method : 'PUT', body: JSON.stringify(data)})
+                .then(response => response.json())
+                .then(data => {
+
+                    document.getElementById('tutu').innerText = data.nbLike
+                    console.log(data)
+                })
+})
+
+})
+</script>
+
+{% endblock%}
+
+
+{% block extraStyles %}
+    <style>
+        body{
+            background-image:linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.8)),
+            url("{{ asset('images/backdrops/' ~serie.backdrop) }}")
+        }
+
+    </style>
+
+
+{% endblock %}

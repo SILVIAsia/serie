@@ -1,2 +1,10 @@
 {% extends 'base.html.twig' %}
 
+
+{% block body %}
+    {% embed 'views/form/template-form.html.twig' with{form : serieForm}%}
+        {% block formTitle %} Create a serie !{% endblock %}
+        {% block buttonLabel %} Create  !{% endblock %}
+    {% endembed %}
+
+{% endblock %}

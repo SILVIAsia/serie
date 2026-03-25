@@ -1,0 +1,30 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <h2> List on TV -Show </h2>
+
+<div>
+    {% if currentpage > 1 %}
+    <a href="{{ path('serieslist',{'page': currentpage -1}) }}">Previus page</a>
+
+    {%endif%}
+
+    {% if currentpage < maxpage%}
+        <a href="{{ path('serieslist',{'page': currentpage +1}) }}">Next page</a>
+    {% endif %}
+</div>
+
+
+<section class="serie-list">
+    {% for serie in series %}
+        <article>
+            <a href="{{ path('seriesshow',{'id': serie.id}) }}">
+            <img src="{{ asset('images/posters/series/'~ serie.poster) }}" alt="{{ serie.name }}" title="{{ serie.seasons | length }} seasons" >
+                            {#la ultima parte de sta linea aqui arriba me sirve para cuando paso arriba me dice 4/12 seasons etc.#}
+            </a>
+        </article>
+
+
+    {% endfor %}
+</section>
+{% endblock %}

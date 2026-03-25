@@ -1,0 +1,24 @@
+<nav>
+    <ul>
+        <li><a href="{{ path('main_home') }}">Home</a></li>
+        <li><a href="{{ path('main_test') }}">Test</a></li>
+        <li><a Href="{{ path('serieslist') }}">List</a></li>
+
+
+        {% if app.user %}
+            <li><a href="{{ path('seriescreate') }}">Create</a></li>
+            {% if is_granted("ROLE_ADMIN" ) %}
+
+            <li><a href="{{ path('season_add') }}">Create a Season</a></li>
+            {% endif %}
+
+            <li><a href="{{ path('app_logout') }}">Logout</a></li>
+
+        {% else %}
+            <li><a href="{{ path('app_login') }}">Login</a></li>
+            <li><a href="{{ path('app_register') }}">Register</a></li>
+        {% endif %}
+
+
+    </ul>
+</nav>

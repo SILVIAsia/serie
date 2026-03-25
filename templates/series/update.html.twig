@@ -1,10 +1,10 @@
 {% extends 'base.html.twig' %}
 
+
 {% block body %}
+    {% embed 'views/form/serie-form.html.twig'%}
+           {% block formTitle %} Update a serie !{%endblock%}
+           {% block buttonLabel %} Update  !{%endblock%}
 
+    {% endembed %}
 {% endblock %}
-
-{% block extraStyles %}
-
-{% endblock %}
-

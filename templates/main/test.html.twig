@@ -1,0 +1,59 @@
+{%  extends'base.html.twig' %}
+{%  block body %}
+
+<h1>TEST !</h1>
+
+
+{#  Creation devariable #}
+{%  set name = 'Chloé' %}
+
+<h2> Hello {{ name }}</h2>
+
+
+{# Creation d'un tableau #}
+{% set colors = ['red', 'yellow','purple', 'coral'] %}
+{%  for color in colors %}
+    {% if loop.first %}
+        <p>Première couleur</p>
+
+        {% elseif loop.last %}
+            <p>Dernière couleur</p>
+
+    {% endif %}
+
+
+    <div style="background-color: {{ color }}"> {{ color }}</div>
+    <div>Index d'elements : {{ loop.index }} / {{ loop.length }}</div>
+    <div>Index d'elements à partir de 0 : {{ loop.index0 }}</div>
+{% endfor %}
+
+{#  Utilisation d'onbjet #}
+<!-- Commentaire visible-->
+
+
+{%  set user = {name : 'Michel', age: 98} %}
+
+<p>Nom : {{ user.name }}</p>
+<p>Age : {{ user.age }}</p>
+
+
+{#  filtres #}
+<h2>Quelques filtres</h2>
+<div>{{ name | upper }}, Taille de nom : {{ name|length}}</div>
+<div> Taille du tableau : {{  colors | length }} coulours</div>
+<div> Date du jour : {{ 'now' | date('d/m/Y')}}</div>
+
+
+    <h3>Série !</h3>
+    <div>{{ mySerie.name }}</div>
+    <div>{{ mySerie.author }}</div>
+    <div>Nombre d'Episodes : {{ mySerie.nbEpisode }}</div>
+    <div> Date du serveur : {{ date| date('d/m/Y H:i')}}</div>
+
+
+    <h3>XSS</h3>
+    <div>{{ username }}</div>
+    <div>{{ username | raw }}</div>
+    <div>{{ username | striptags }}</div>
+
+{% endblock %}
